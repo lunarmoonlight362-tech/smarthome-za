@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Dashboard Admin - Idul Fitri Edition</title>
+    
+    <!-- Autentikasi Security Prompt -->
+    <script>
+        if (sessionStorage.getItem('admin_login') !== '132') {
+            const pass = prompt('Akses Dibatasi. Masukkan Password Admin:');
+            if (pass === '132') {
+                sessionStorage.setItem('admin_login', '132');
+            } else {
+                alert('Password Salah! Kamu tidak diizinkan masuk.');
+                window.location.href = '/';
+            }
+        }
+    </script>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Load custom Admin CSS -->
+    <link rel="stylesheet" href="/css/admin.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'], arabic: ['Amiri', 'serif'] },
+                    colors: {
+                        midnight: '#050B14',
+                        navy: '#0A192F',
+                        gold: { DEFAULT: '#D4AF37', light: '#F4E4BC', dark: '#AA8529' },
+                        emerald: { DEFAULT: '#0F5132', light: '#198754' }
+                    },
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="p-4 md:p-8 relative">
+
+    <div class="decoration-moon">☪</div>
+    <div class="decoration-lantern animate-float">🏮</div>
+
+    <div class="max-w-6xl mx-auto space-y-8 relative z-10">
+
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-center glass-panel p-5 lg:p-6 border-gold/40">
+            <div class="flex items-center gap-4 mb-4 md:mb-0 w-full md:w-auto">
+                <div class="w-14 h-14 rounded-full bg-gold/20 flex items-center justify-center border border-gold shadow-[0_0_15px_rgba(212,175,55,0.4)] shrink-0">
+                    <span class="text-3xl">🕌</span>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-dark glow-text">
+                        Smarthome Command Center
+                    </h1>
+                    <p class="text-sm text-gold-light/70 font-arabic italic tracking-wide">Taqabbalallahu Minna Wa Minkum • Idul Fitri Edition</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                <span class="text-sm font-medium text-green-400 bg-green-900/30 px-3 py-1 rounded-full border border-green-500/30">System Online</span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+            <!-- KONEKSI BOT -->
+            <section class="glass-panel p-6 space-y-6">
+                <h2 class="text-xl flex items-center gap-3 font-semibold border-b border-gold/20 pb-3 text-gold-light">
+                    <span>📱</span> Bot Services
+                </h2>
+                
+                <!-- WA Section -->
+                <div id="wa-section" class="bg-black/20 p-4 rounded-xl border border-white/5">
+                    <div class="flex justify-between items-center mb-4">
+                        <p class="text-sm text-gray-400">WhatsApp Status</p>
+                        <span id="wa-status" class="text-xs font-bold px-2 py-1 rounded bg-yellow-500/20 text-yellow-400 border border-yellow-500/30 shadow-[0_0_10px_rgba(234,179,8,0.2)]">Loading</span>
+                    </div>
+                    
+                    <div id="wa-login-form" class="space-y-3">
+                        <div class="flex gap-3">
+                            <button onclick="reqQr()" class="text-sm w-1/2 bg-emerald-700/80 hover:bg-emerald transition-colors py-2 rounded-lg border border-emerald-light/30">Minta QR</button>
+                            <button onclick="reqPair()" class="text-sm w-1/2 bg-blue-700/80 hover:bg-blue-600 transition-colors py-2 rounded-lg border border-blue-500/30">Pairing Code</button>
+                        </div>
+                        <div id="wa-display-area" class="mt-4 text-center hidden flex flex-col items-center bg-white/5 p-4 rounded-xl">
+                            <img id="wa-qr-img" class="hidden mx-auto w-40 h-40 bg-white p-2 rounded-lg shadow-xl" />
+                            <h3 id="wa-code-text" class="hidden text-3xl font-mono tracking-[0.2em] text-gold glow-text"></h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Telegram Config -->
+                <div class="bg-black/20 p-5 rounded-xl border border-white/5 space-y-3 mt-auto">
+                    <label class="block text-[11px] text-gray-400 uppercase tracking-widest font-semibold">Telegram Admin Chat ID</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="tele-id" placeholder="Ex: 12345678" class="w-full text-sm rounded-lg px-3 py-2 border-gold/20">
+                        <button onclick="saveTeleId()" class="btn-gold px-5 py-2 rounded-lg text-sm tracking-wide">Save</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KONTROL LAMPU & SENSOR -->
+            <section class="glass-panel p-6 space-y-5 lg:col-span-2">
+                <div class="border-b border-gold/20 pb-3 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+                    <h2 class="text-xl font-semibold flex items-center gap-3 text-gold-light">
+                        <span>💡</span> Lighting & Power Control
+                    </h2>
+                    <div class="flex items-center gap-3 bg-black/40 px-4 py-2 rounded-full border border-gold/20">
+                        <span class="text-sm text-gray-400">Arus Total:</span>
+                        <span id="ampere-meter" class="text-lg font-bold text-gold glow-text drop-shadow-lg">0.00 A</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div class="bg-black/20 p-5 rounded-xl border border-white/5 hover:border-gold/40 transition-all duration-300 group shadow-lg hover:shadow-gold/10">
+                        <div class="flex justify-between items-start mb-5">
+                            <div>
+                                <p class="font-semibold text-lg text-white group-hover:text-gold transition-colors block">Lampu Utama</p>
+                                <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-1 font-medium">Sektor Depan • Relay 1</p>
+                            </div>
+                            <button id="btn-lampu-utama" onclick="toggleLampu('utama')" class="btn-toggle off border-2 px-6 py-2 rounded-full font-bold text-sm tracking-widest w-24">OFF</button>
+                        </div>
+                        <div class="flex flex-col gap-2 text-xs bg-black/40 p-3 rounded-xl border border-white/5">
+                            <span class="text-gray-400 font-semibold uppercase tracking-widest text-[10px] ml-1">⏱️ Auto Timer</span>
+                            <div class="flex gap-2 items-center">
+                                <input type="time" id="timer-utama-on" class="rounded-lg px-2 py-2 w-full text-center border-gold/20 font-mono">
+                                <span class="text-gray-500 font-bold">-</span>
+                                <input type="time" id="timer-utama-off" class="rounded-lg px-2 py-2 w-full text-center border-gold/20 font-mono">
+                                <button onclick="saveTimer('utama')" class="btn-gold px-4 py-2 rounded-lg font-bold">Set</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/20 p-5 rounded-xl border border-white/5 hover:border-gold/40 transition-all duration-300 group shadow-lg hover:shadow-gold/10">
+                        <div class="flex justify-between items-start mb-5">
+                            <div>
+                                <p class="font-semibold text-lg text-white group-hover:text-gold transition-colors block">Lampu Belajar</p>
+                                <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-1 font-medium">Ruang Kerja • Relay 2</p>
+                            </div>
+                            <button id="btn-lampu-belajar" onclick="toggleLampu('belajar')" class="btn-toggle off border-2 px-6 py-2 rounded-full font-bold text-sm tracking-widest w-24">OFF</button>
+                        </div>
+                        <div class="flex flex-col gap-2 text-xs bg-black/40 p-3 rounded-xl border border-white/5">
+                            <span class="text-gray-400 font-semibold uppercase tracking-widest text-[10px] ml-1">⏱️ Auto Timer</span>
+                            <div class="flex gap-2 items-center">
+                                <input type="time" id="timer-belajar-on" class="rounded-lg px-2 py-2 w-full text-center border-gold/20 font-mono">
+                                <span class="text-gray-500 font-bold">-</span>
+                                <input type="time" id="timer-belajar-off" class="rounded-lg px-2 py-2 w-full text-center border-gold/20 font-mono">
+                                <button onclick="saveTimer('belajar')" class="btn-gold px-4 py-2 rounded-lg font-bold">Set</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RGB Controller -->
+                <div class="bg-black/20 p-5 rounded-xl border border-white/5 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-gradient-to-r from-purple-900/10 via-pink-900/10 to-blue-900/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative z-10">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <p class="font-medium text-lg">✨ Ambient LED Strip</p>
+                                <p class="text-xs text-gray-500 uppercase tracking-wider mt-1">PWM Visualizer</p>
+                            </div>
+                            <button id="btn-led" onclick="toggleLED()" class="btn-toggle off border px-5 py-2 rounded-full font-bold text-sm tracking-wide">OFF</button>
+                        </div>
+                        <div class="flex items-center gap-6 bg-black/30 p-3 rounded-xl border border-white/5">
+                            <input type="color" id="rgb-picker" class="w-12 h-12 rounded-full border-2 border-gold/30 cursor-pointer overflow-hidden p-0 bg-transparent" onchange="changeColor()">
+                            <div class="flex-1">
+                                <input type="range" id="rgb-slider" min="0" max="255" class="w-full" onchange="changeBrightness()">
+                                <div class="flex justify-between text-[10px] text-gray-400 mt-2 uppercase tracking-widest font-semibold">
+                                    <span>Dim</span>
+                                    <span>Intensity</span>
+                                    <span>Bright</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div> <!-- End of Top Grid -->
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-12">
+            <!-- KAMERA ESP32-CAM -->
+            <section class="glass-panel p-6 space-y-4">
+                <h2 class="text-xl font-semibold border-b border-gold/20 pb-3 text-gold-light flex items-center gap-3">
+                    <span>🎥</span> Security Camera
+                </h2>
+                <div class="bg-black aspect-video rounded-xl overflow-hidden relative border-2 border-gold/20 shadow-[0_0_20px_rgba(0,0,0,0.8)] group">
+                    <!-- Image tag to display MJPEG stream -->
+                    <img id="cam-stream" src="/api/stream" alt="Memuat stream kamera..." class="object-contain w-full h-full opacity-80 group-hover:opacity-100 transition-opacity" onerror="this.src=''; this.alt='Stream Offline / Proxy error';">
+                    
+                    <!-- Viewfinder Overlay -->
+                    <div class="absolute inset-0 border-[1px] border-white/10 m-4 pointer-events-none">
+                        <div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-gold/50"></div>
+                        <div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-gold/50"></div>
+                        <div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-gold/50"></div>
+                        <div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-gold/50"></div>
+                    </div>
+
+                    <!-- Overlay Controls -->
+                    <div class="absolute bottom-3 left-3 right-3 flex justify-between items-end">
+                        <div class="bg-black/60 px-3 py-1.5 rounded-lg backdrop-blur border border-white/10 flex items-center gap-2">
+                            <div class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></div>
+                            <span class="text-xs text-white font-bold tracking-widest uppercase">REC</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="setRes('UXGA')" class="text-xs bg-black/60 hover:bg-gold/20 backdrop-blur px-3 py-1.5 rounded-lg text-white border border-white/20 transition-colors font-bold tracking-wider">UXGA</button>
+                            <button onclick="setRes('VGA')" class="text-xs bg-black/60 hover:bg-gold/20 backdrop-blur px-3 py-1.5 rounded-lg text-white border border-white/20 transition-colors font-bold tracking-wider">VGA</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HEALTH CHECK & AUDIO -->
+            <section class="flex flex-col gap-6">
+                <!-- Health Check System -->
+                <div class="glass-panel p-6 flex-1">
+                    <h2 class="text-xl font-semibold border-b border-gold/20 pb-3 flex items-center gap-3 text-gold-light">
+                        <span>🩺</span> Node Monitoring
+                    </h2>
+                    <div class="space-y-4 mt-4">
+                        <div class="flex justify-between items-center p-4 rounded-xl bg-black/20 border border-white/5 hover:border-gold/20 transition-colors">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-blue-900/30 text-blue-400 flex items-center justify-center text-xl border border-blue-500/20">🔌</div>
+                                <div>
+                                    <p class="font-semibold text-white">ESP8266 Switch</p>
+                                    <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-0.5">Relay & Ampere Node</p>
+                                </div>
+                            </div>
+                            <span id="health-esp8266_switch" class="bg-gray-800/80 text-gray-300 font-mono font-medium px-4 py-1.5 rounded-full text-[11px] border border-gray-600/50 shadow-inner">Load...</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center p-4 rounded-xl bg-black/20 border border-white/5 hover:border-gold/20 transition-colors">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-emerald-900/30 text-emerald-400 flex items-center justify-center text-xl border border-emerald-500/20">👁️</div>
+                                <div>
+                                    <p class="font-semibold text-white">ESP32-CAM</p>
+                                    <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-0.5">Vision Node</p>
+                                </div>
+                            </div>
+                            <span id="health-esp32_cam" class="bg-gray-800/80 text-gray-300 font-mono font-medium px-4 py-1.5 rounded-full text-[11px] border border-gray-600/50 shadow-inner">Load...</span>
+                        </div>
+                        
+                        <div class="flex justify-between items-center p-4 rounded-xl bg-black/20 border border-white/5 hover:border-gold/20 transition-colors">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-purple-900/30 text-purple-400 flex items-center justify-center text-xl border border-purple-500/20">🔔</div>
+                                <div>
+                                    <p class="font-semibold text-white">ESP8266 Front Bell</p>
+                                    <p class="text-[10px] text-gray-500 uppercase tracking-widest mt-0.5">Trigger Node</p>
+                                </div>
+                            </div>
+                            <span id="health-esp8266_bell" class="bg-gray-800/80 text-gray-300 font-mono font-medium px-4 py-1.5 rounded-full text-[11px] border border-gray-600/50 shadow-inner">Load...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audio Controller -->
+                <div class="glass-panel p-6">
+                    <h2 class="text-xl font-semibold border-b border-gold/20 pb-3 flex items-center gap-3 text-gold-light">
+                        <span>🔊</span> Audio System
+                    </h2>
+                    <div class="space-y-4 mt-4">
+                        <div>
+                            <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2">Hardware Output</label>
+                            <select id="audio-out" class="w-full text-sm rounded-lg px-3 py-2 cursor-pointer">
+                                <option value="hw:0,0">Primary Alsa (hw:0,0)</option>
+                                <option value="pulse">PulseAudio Server</option>
+                            </select>
+                        </div>
+                        <div class="pt-2">
+                            <label class="block text-xs uppercase tracking-widest text-gray-400 mb-2 flex justify-between">
+                                <span>Master Volume</span>
+                                <span id="vol-val" class="text-gold font-bold">80%</span>
+                            </label>
+                            <input type="range" id="audio-vol" min="0" max="100" value="80" class="w-full mb-4" onchange="setVolume()">
+                        </div>
+                        <button onclick="testBell()" class="w-full py-3 btn-gold rounded-xl uppercase tracking-widest text-sm flex items-center justify-center gap-2">
+                            <span>🎵</span> Test Bell System
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Script tambahan untuk custom UI jika btn-toggle ingin pakai DOM js langsung via toggleLampu (ui.js / dashboard.js masih bisa handle lewat id classes) -->
+    <script src="/js/ui.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

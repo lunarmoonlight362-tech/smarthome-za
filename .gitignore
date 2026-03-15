@@ -1,0 +1,35 @@
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Dependency directories
+node_modules/
+
+# WhatsApp Baileys Session & Auth
+auth_info_baileys/
+wa_session/
+store.json
+database/store.json
+
+# Database & Credentials (Sangat penting agar token bot tidak bocor ke publik)
+database/database.json
+database/settings.json
+
+# Folder Sampah/Temporary
+sampah/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Environment variables
+.env
+.env.test
+.env.production

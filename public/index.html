@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Selamat Hari Raya Idul Fitri - Keluarga Irfan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-midnight: #0a1628; --color-navy: #1a2744; --color-navy-light: #2d3a5c;
+            --color-gold: #d4af37; --color-gold-light: #f4e4bc; --color-gold-soft: #e8d5a3;
+            --color-ivory: #fffff5; --color-white: #ffffff; --color-cream: #faf8f0;
+            --glow-gold: rgba(212, 175, 55, 0.6); --glow-gold-strong: rgba(212, 175, 55, 0.9);
+            --glow-lantern: rgba(255, 180, 100, 0.7); --glow-star: rgba(255, 255, 255, 0.8);
+            --gradient-sky: linear-gradient(180deg, #0a1628 0%, #1a2744 30%, #2d3a5c 60%, #113627 100%);
+            --gradient-card: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            --gradient-gold: linear-gradient(135deg, #d4af37 0%, #f4e4bc 50%, #d4af37 100%);
+            --font-primary: "Poppins", sans-serif; --font-arabic: "Amiri", serif;
+            --spacing-sm: 0.5rem; --spacing-md: 1rem; --spacing-lg: 1.5rem; --spacing-xl: 2rem;
+            --radius-sm: 8px; --radius-md: 16px; --radius-xl: 32px; --radius-full: 999px;
+            --transition-fast: 150ms ease; --transition-normal: 300ms ease; --transition-slow: 500ms ease;
+            --z-stars: 1; --z-mosque-far: 3; --z-particles: 2; --z-mosque-near: 5; --z-lanterns: 6; 
+            --z-content: 10; --z-effects: 50; --z-celebration: 60; --z-controls: 100; --z-modal: 200; --z-cursor: 1000;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { min-height: 100vh; background: var(--gradient-sky); font-family: var(--font-primary); color: var(--color-ivory); overflow-x: hidden; cursor: none; }
+        @media (hover: none) and (pointer: coarse) { body { cursor: auto; } .cursor { display: none; } }
+
+        .cursor { position: fixed; width: 24px; height: 24px; pointer-events: none; z-index: var(--z-cursor); mix-blend-mode: screen; transition: transform var(--transition-fast); }
+        .cursor::before { content: ""; position: absolute; width: 100%; height: 100%; background: radial-gradient(circle, var(--color-gold) 0%, var(--color-gold-light) 40%, transparent 70%); border-radius: var(--radius-full); animation: cursor-pulse 2s ease-in-out infinite; }
+        .cursor::after { content: "✦"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 10px; color: var(--color-midnight); }
+        @keyframes cursor-pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.3); opacity: 1; } }
+        
+        .cursor-trail { position: fixed; width: 8px; height: 8px; border-radius: var(--radius-full); pointer-events: none; z-index: calc(var(--z-cursor) - 1); background: var(--color-gold); box-shadow: 0 0 10px var(--glow-gold); animation: trail-fade 800ms ease-out forwards; }
+        @keyframes trail-fade { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(0); opacity: 0; } }
+
+        .starfield { position: fixed; inset: 0; z-index: var(--z-stars); overflow: hidden; }
+        .star { position: absolute; background: var(--color-white); border-radius: var(--radius-full); }
+        .star--small { width: 1px; height: 1px; animation: twinkle-small 3s ease-in-out infinite; }
+        .star--medium { width: 2px; height: 2px; animation: twinkle-medium 4s ease-in-out infinite; box-shadow: 0 0 4px var(--glow-star); }
+        .star--large { width: 3px; height: 3px; animation: twinkle-large 5s ease-in-out infinite; box-shadow: 0 0 8px var(--glow-star); }
+        @keyframes twinkle-small { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+        @keyframes twinkle-medium { 0%, 100% { opacity: 0.4; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+        @keyframes twinkle-large { 0%, 100% { opacity: 0.5; transform: scale(1); } 50% { opacity: 1; transform: scale(1.3); } }
+        .shooting-star { position: absolute; width: 4px; height: 4px; background: var(--color-white); border-radius: var(--radius-full); box-shadow: 0 0 6px var(--color-white); animation: shoot linear forwards; }
+        .shooting-star::before { content: ""; position: absolute; top: 50%; right: 0; width: 80px; height: 1px; background: linear-gradient(90deg, var(--color-white), transparent); transform: translateY(-50%); }
+        @keyframes shoot { 0% { transform: translate(0, 0) rotate(-45deg); opacity: 1; } 100% { transform: translate(400px, 400px) rotate(-45deg); opacity: 0; } }
+
+        .mosque-layer { position: fixed; bottom: 0; left: 0; width: 100%; pointer-events: none; }
+        .mosque-layer--far { z-index: var(--z-mosque-far); opacity: 0.3; } .mosque-layer--near { z-index: var(--z-mosque-near); opacity: 0.6; }
+        .mosque-svg { width: 100%; height: auto; fill: var(--color-midnight); }
+        .mosque-layer--far .mosque-svg { fill: #0d1d33; } .mosque-layer--near .mosque-svg { fill: #021a11; }
+
+        .particles-container { position: fixed; inset: 0; z-index: var(--z-particles); pointer-events: none; overflow: hidden; }
+        .particle { position: absolute; border-radius: var(--radius-full); animation: float-up linear infinite; }
+        .particle--light { width: 4px; height: 4px; background: var(--color-gold-light); box-shadow: 0 0 8px var(--glow-gold); }
+        .particle--dust { width: 2px; height: 2px; background: rgba(255, 255, 255, 0.6); }
+        @keyframes float-up { 0% { transform: translateY(100vh) translateX(0) scale(0); opacity: 0; } 10% { opacity: 1; transform: translateY(90vh) translateX(10px) scale(1); } 90% { opacity: 0.8; } 100% { transform: translateY(-10vh) translateX(-10px) scale(0.5); opacity: 0; } }
+
+        .lanterns-container { position: fixed; top: 0; left: 0; width: 100%; height: 40%; z-index: var(--z-lanterns); pointer-events: none; overflow: hidden; }
+        .lantern { position: absolute; transform-origin: top center; animation: lantern-swing ease-in-out infinite; }
+        .lantern--1 { left: 5%; top: 10%; animation-duration: 4s; } .lantern--2 { left: 15%; top: 5%; animation-duration: 4.5s; animation-delay: -1s; } 
+        .lantern--3 { right: 15%; top: 8%; animation-duration: 5s; animation-delay: -2s; } .lantern--4 { right: 5%; top: 3%; animation-duration: 4.2s; animation-delay: -0.5s; }
+        @keyframes lantern-swing { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+        .lantern-body { position: relative; width: clamp(30px, 5vw, 50px); height: clamp(45px, 7vw, 75px); }
+        .lantern-top { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 40%; height: 15%; background: var(--color-gold); border-radius: var(--radius-sm) var(--radius-sm) 0 0; }
+        .lantern-hook { position: absolute; top: -20%; left: 50%; transform: translateX(-50%); width: 20%; height: 25%; border: 2px solid var(--color-gold); border-bottom: none; border-radius: 50% 50% 0 0; }
+        .lantern-glass { position: absolute; top: 15%; left: 5%; width: 90%; height: 70%; background: linear-gradient(180deg, rgba(255, 200, 100, 0.9) 0%, rgba(255, 150, 50, 0.8) 50%, rgba(255, 100, 30, 0.9) 100%); border-radius: var(--radius-sm); box-shadow: 0 0 20px var(--glow-lantern); animation: lantern-flicker 0.5s ease-in-out infinite alternate; }
+        @keyframes lantern-flicker { 0% { opacity: 0.9; } 100% { opacity: 1; } }
+        .lantern-bottom { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 50%; height: 15%; background: var(--color-gold); border-radius: 0 0 var(--radius-sm) var(--radius-sm); }
+
+        .pattern-border { position: fixed; bottom: 0; left: 0; width: 100%; height: 60px; z-index: var(--z-content); opacity: 0.4; pointer-events: none;}
+        .pattern-border svg { width: 200%; height: 100%; animation: pattern-scroll 30s linear infinite; }
+        @keyframes pattern-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        .main-container { position: relative; z-index: var(--z-content); display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: var(--spacing-xl); padding-bottom: 80px; }
+        .glass-card { position: relative; width: 100%; max-width: 600px; background: var(--gradient-card); backdrop-filter: blur(20px); border-radius: var(--radius-xl); border: 1px solid rgba(212, 175, 55, 0.3); padding: clamp(var(--spacing-lg), 5vw, var(--spacing-xl)); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); text-align: center; transition: all var(--transition-slow); }
+        .corner-decoration { position: absolute; width: 40px; height: 40px; opacity: 0.4; }
+        .corner-decoration--tl { top: 10px; left: 10px; } .corner-decoration--tr { top: 10px; right: 10px; transform: rotate(90deg); } .corner-decoration--bl { bottom: 10px; left: 10px; transform: rotate(-90deg); } .corner-decoration--br { bottom: 10px; right: 10px; transform: rotate(180deg); }
+        .corner-decoration svg { width: 100%; height: 100%; fill: var(--color-gold); }
+
+        .arabic-text { font-family: var(--font-arabic); font-size: clamp(2rem, 5vw, 3rem); color: var(--color-gold); margin-bottom: 1rem; text-shadow: 0 0 20px var(--glow-gold); }
+        .family-text { font-size: clamp(1rem, 3vw, 1.2rem); color: var(--color-gold-light); font-weight: 300; margin-bottom: 0.5rem; }
+        .main-title { font-size: clamp(1.8rem, 6vw, 3rem); font-weight: 700; background: var(--gradient-gold); background-size: 200% 200%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradient-shift 5s ease infinite; margin-bottom: 0.5rem; }
+        @keyframes gradient-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        .subtitle { font-size: clamp(0.9rem, 2vw, 1.1rem); color: var(--color-gold-soft); margin-bottom: 2rem; font-style: italic;}
+        .message-text { font-size: clamp(0.85rem, 2vw, 1rem); color: var(--color-ivory); opacity: 0.9; margin-bottom: 2rem; font-weight: 300; }
+
+        .actions { display: flex; flex-direction: column; gap: var(--spacing-md); align-items: center; margin-top: 1rem;}
+        .btn { padding: 0.8rem 2rem; font-family: var(--font-primary); font-size: clamp(0.9rem, 2vw, 1rem); font-weight: 600; text-decoration: none; border-radius: var(--radius-full); cursor: pointer; transition: all var(--transition-normal); display: inline-flex; align-items: center; justify-content: center; width: 100%; max-width: 300px; z-index: 1;}
+        .btn-primary { background: linear-gradient(135deg, var(--color-gold) 0%, #b8941f 100%); color: var(--color-midnight); border: none; box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(212, 175, 55, 0.6); }
+        .btn-secondary { background: transparent; color: var(--color-gold-light); border: 1px solid var(--color-gold); }
+        .btn-secondary:hover { background: rgba(212, 175, 55, 0.1); transform: translateY(-2px); }
+        .btn-whatsapp { background: linear-gradient(135deg, #25D366 0%, #128C7E 100%); color: white; border: none; }
+        .btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6); }
+        
+        .btn:disabled { opacity: 0.5; pointer-events: none; }
+
+        .form-group { margin-bottom: 1.2rem; text-align: left; }
+        .form-label { display: block; font-size: 0.85rem; color: var(--color-gold-light); margin-bottom: 0.5rem; margin-left: 0.5rem; font-weight: 600;}
+        .form-control { width: 100%; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(212, 175, 55, 0.4); border-radius: var(--radius-md); padding: 1rem 1.2rem; color: var(--color-white); font-family: var(--font-primary); font-size: 0.95rem; }
+        .form-control:focus { outline: none; border-color: var(--color-gold); background: rgba(0, 0, 0, 0.7); box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+        textarea.form-control { resize: none; min-height: 100px; }
+        .form-actions { display: flex; gap: 1rem; justify-content: space-between; margin-top: 1rem; width: 100%; }
+        .form-actions .btn { margin: 0; width: 100%; flex: 1; }
+        .form-actions .btn-secondary { flex: 0.6; }
+        @media (max-width: 480px) { .form-actions { flex-direction: column; gap: 0.8rem; } .form-actions .btn-secondary { flex: 1; } }
+
+        .screen { opacity: 1; visibility: visible; transition: opacity 0.5s ease; position: relative; }
+        .screen.hidden { opacity: 0; visibility: hidden; position: absolute; top: 0; left: 0; pointer-events: none;}
+        @keyframes popUpBounce { 0% { opacity: 0; transform: translateY(30px) scale(0.9); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+        .screen.active .animate-popup { animation: popUpBounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.1s; } .delay-2 { animation-delay: 0.2s; } .delay-3 { animation-delay: 0.3s; } .delay-4 { animation-delay: 0.4s; } .delay-5 { animation-delay: 0.5s; }
+
+        .controls { position: fixed; bottom: var(--spacing-lg); right: var(--spacing-lg); display: flex; flex-direction: column; gap: var(--spacing-sm); z-index: var(--z-controls); }
+        .control-btn { width: 48px; height: 48px; border-radius: var(--radius-full); background: rgba(26, 39, 68, 0.8); backdrop-filter: blur(10px); border: 1px solid rgba(212, 175, 55, 0.2); color: var(--color-gold); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .control-btn svg { width: 20px; height: 20px; fill: currentColor; } .control-btn.muted svg { opacity: 0.5; }
+
+        .celebration-overlay { position: fixed; inset: 0; z-index: var(--z-effects); pointer-events: none; display: flex; justify-content: center; opacity: 0; transition: opacity var(--transition-slow); }
+        .confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: var(--z-celebration); overflow: hidden; }
+        .confetti { position: absolute; top: -50px; font-size: clamp(12px, 2vw, 24px); animation: confetti-fall linear forwards; }
+        .confetti--gold-leaf { color: var(--color-gold); } .confetti--white { color: var(--color-white); }
+        @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+        .central-crescent { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); font-size: clamp(80px, 20vw, 200px); color: var(--color-gold); pointer-events: none; z-index: var(--z-celebration); opacity: 0; }
+        .central-crescent.active { animation: crescent-burst 2s ease-out forwards; }
+        @keyframes crescent-burst { 0% { transform: translate(-50%, -50%) scale(0) rotate(-30deg); opacity: 0; } 20% { transform: translate(-50%, -50%) scale(1.2) rotate(0deg); opacity: 1; } 80% { opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; } }
+        .light-burst { position: fixed; pointer-events: none; z-index: var(--z-effects); }
+        .light-burst-particle { position: absolute; border-radius: var(--radius-full); animation: burst-fly 1.2s ease-out forwards; }
+        .light-burst-particle--gold { width: 8px; height: 8px; background: var(--color-gold); } .light-burst-particle--white { width: 6px; height: 6px; background: var(--color-white); }
+        @keyframes burst-fly { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; } }
+
+        .loading { position: fixed; inset: 0; background: var(--color-midnight); display: flex; align-items: center; justify-content: center; z-index: var(--z-modal); transition: opacity var(--transition-slow); }
+        .loading.hidden { opacity: 0; pointer-events: none; }
+        .loading-spinner::before { content: "☪"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2rem; color: var(--color-gold); animation: spin 2s linear infinite; }
+        @keyframes spin { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div class="loading" id="loading"><div class="loading-spinner"></div></div>
+<div class="cursor" id="cursor"></div>
+<div class="starfield" id="starfield"></div>
+<div class="particles-container" id="particles"></div>
+
+<div class="mosque-layer mosque-layer--far" id="mosqueFar">
+    <svg class="mosque-svg" viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice">
+        <path d="M0,200 L0,150 L50,150 L50,120 L55,120 L55,100 L60,80 L65,100 L65,120 L70,120 L70,150 L120,150 L120,130 Q140,80 160,130 L160,150 L200,150 L200,140 L205,140 L210,100 L215,140 L220,140 L220,150 L280,150 L280,120 L285,120 L290,90 L295,120 L300,120 L300,150 L350,150 L350,135 Q370,95 390,135 L390,150 L450,150 L450,125 L455,125 L460,85 L465,125 L470,125 L470,150 L520,150 Q540,110 560,150 L620,150 L620,130 L625,130 L630,95 L635,130 L640,130 L640,150 L700,150 L700,140 Q720,100 740,140 L740,150 L800,150 L800,120 L805,120 L810,80 L815,120 L820,120 L820,150 L880,150 Q900,120 920,150 L980,150 L980,135 L985,135 L990,100 L995,135 L1000,135 L1000,150 L1060,150 L1060,125 Q1080,85 1100,125 L1100,150 L1160,150 L1160,140 L1165,140 L1170,110 L1175,140 L1180,140 L1180,150 L1240,150 Q1260,120 1280,150 L1340,150 L1340,130 L1345,130 L1350,95 L1355,130 L1360,130 L1360,150 L1440,150 L1440,200 Z" />
+    </svg>
+</div>
+<div class="mosque-layer mosque-layer--near" id="mosqueNear">
+    <svg class="mosque-svg" viewBox="0 0 1440 180" preserveAspectRatio="xMidYMax slice">
+        <path d="M0,180 L0,140 L80,140 L80,100 Q110,40 140,100 L140,140 L145,140 L150,90 L155,140 L200,140 L200,120 L250,120 L250,95 L255,95 L260,50 L265,95 L270,95 L270,120 L320,120 L320,140 L400,140 L400,110 Q430,60 460,110 L460,140 L465,140 L470,80 L475,140 L520,140 L520,130 L580,130 L580,100 L585,100 L590,55 L595,100 L600,100 L600,130 L660,130 L660,140 L720,140 Q750,90 780,140 L785,140 L790,85 L795,140 L840,140 L840,115 L900,115 L900,85 L905,85 L910,40 L915,85 L920,85 L920,115 L980,115 L980,140 L1040,140 L1040,105 Q1070,55 1100,105 L1100,140 L1105,140 L1110,75 L1115,140 L1160,140 L1160,125 L1220,125 L1220,95 L1225,95 L1230,50 L1235,95 L1240,95 L1240,125 L1300,125 L1300,140 L1360,140 Q1390,100 1420,140 L1440,140 L1440,180 Z" />
+    </svg>
+</div>
+
+<div class="lanterns-container">
+    <div class="lantern lantern--1"><div class="lantern-body"><div class="lantern-hook"></div><div class="lantern-top"></div><div class="lantern-glass"></div><div class="lantern-bottom"></div></div></div>
+    <div class="lantern lantern--2"><div class="lantern-body"><div class="lantern-hook"></div><div class="lantern-top"></div><div class="lantern-glass"></div><div class="lantern-bottom"></div></div></div>
+    <div class="lantern lantern--3"><div class="lantern-body"><div class="lantern-hook"></div><div class="lantern-top"></div><div class="lantern-glass"></div><div class="lantern-bottom"></div></div></div>
+    <div class="lantern lantern--4"><div class="lantern-body"><div class="lantern-hook"></div><div class="lantern-top"></div><div class="lantern-glass"></div><div class="lantern-bottom"></div></div></div>
+</div>
+
+<div class="pattern-border">
+    <svg viewBox="0 0 400 60" preserveAspectRatio="xMidYMid slice">
+        <defs><pattern id="islamicPattern" x="0" y="0" width="100" height="60" patternUnits="userSpaceOnUse"><path d="M50,5 L60,20 L75,20 L65,32 L70,50 L50,40 L30,50 L35,32 L25,20 L40,20 Z" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.6" /><circle cx="50" cy="30" r="8" fill="none" stroke="#d4af37" stroke-width="0.5" opacity="0.4" /></pattern></defs>
+        <rect width="100%" height="100%" fill="url(#islamicPattern)" />
+    </svg>
+</div>
+
+<div class="light-burst" id="lightBurst"></div>
+<div class="confetti-container" id="confettiContainer"></div>
+<div class="central-crescent" id="centralCrescent">☪</div>
+
+<div class="controls">
+    <button class="control-btn muted" id="audioToggle"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" /></svg></button>
+    <button class="control-btn" id="fullscreenToggle"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" /></svg></button>
+</div>
+
+<main class="main-container" id="main-content">
+    <div style="position: relative; width: 100%; max-width: 600px;">
+        
+        <div class="glass-card screen active" id="greeting-screen">
+            <div class="corner-decoration corner-decoration--tl"><svg viewBox="0 0 40 40"><path d="M0,40 L0,20 Q0,0 20,0 L40,0 L40,5 L20,5 Q5,5 5,20 L5,40 Z" /></svg></div>
+            <div class="corner-decoration corner-decoration--tr"><svg viewBox="0 0 40 40"><path d="M0,40 L0,20 Q0,0 20,0 L40,0 L40,5 L20,5 Q5,5 5,20 L5,40 Z" /></svg></div>
+            <div class="corner-decoration corner-decoration--bl"><svg viewBox="0 0 40 40"><path d="M0,40 L0,20 Q0,0 20,0 L40,0 L40,5 L20,5 Q5,5 5,20 L5,40 Z" /></svg></div>
+            <div class="corner-decoration corner-decoration--br"><svg viewBox="0 0 40 40"><path d="M0,40 L0,20 Q0,0 20,0 L40,0 L40,5 L20,5 Q5,5 5,20 L5,40 Z" /></svg></div>
+
+            <div class="arabic-text animate-popup delay-1">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</div>
+            <h3 class="family-text animate-popup delay-2">Kami dari keluarga Irfan mengucapkan,</h3>
+            <h1 class="main-title animate-popup delay-2">Selamat Hari Raya<br>Idul Fitri</h1>
+            <p class="subtitle animate-popup delay-3">1 Syawal</p>
+            <p class="message-text animate-popup delay-3">"Minal Aidin Wal Faizin.<br>Mohon maaf lahir dan batin.<br>Semoga Allah SWT menerima amal ibadah kita selama bulan Ramadan dan menjadikan kita kembali dalam keadaan suci."</p>
+
+            <div class="actions animate-popup delay-4">
+                <button class="btn btn-primary" id="lanjutBtn">Buka Amplop & Lanjut &rarr;</button>
+            </div>
+        </div>
+
+        <div class="glass-card screen hidden" id="form-screen">
+            <div class="corner-decoration corner-decoration--tl"><svg viewBox="0 0 40 40"><path d="M0,40 L0,20 Q0,0 20,0 L40,0 L40,5 L20,5 Q5,5 5,20 L5,40 Z" /></svg></div>
+            <div class="corner-decoration corner-decoration--tr"><svg viewBox="0 0 40 40"><path d="M0,40 L0,20 Q0,0 20,0 L40,0 L40,5 L20,5 Q5,5 5,20 L5,40 Z" /></svg></div>
+            <div class="corner-decoration corner-decoration--bl"><svg viewBox="0 0 40 40"><path d="M0,40 L0,20 Q0,0 20,0 L40,0 L40,5 L20,5 Q5,5 5,20 L5,40 Z" /></svg></div>
+            <div class="corner-decoration corner-decoration--br"><svg viewBox="0 0 40 40"><path d="M0,40 L0,20 Q0,0 20,0 L40,0 L40,5 L20,5 Q5,5 5,20 L5,40 Z" /></svg></div>
+
+            <h2 class="main-title animate-popup delay-1" style="font-size: 2rem;">Kirim Balasan</h2>
+            <p class="subtitle animate-popup delay-1" style="margin-bottom: 1.5rem;">Kirimkan ucapan balik untuk keluarga Irfan</p>
+
+            <div class="form-group animate-popup delay-2">
+                <label class="form-label">Nama Anda</label>
+                <input type="text" id="senderName" class="form-control" placeholder="Tulis nama Anda...">
+            </div>
+            <div class="form-group animate-popup delay-3">
+                <label class="form-label">Nomor WhatsApp (Opsional)</label>
+                <input type="text" id="senderWA" class="form-control" placeholder="Contoh: 08123456789">
+            </div>
+            <div class="form-group animate-popup delay-4">
+                <label class="form-label">Pesan / Ucapan</label>
+                <textarea id="senderMessage" class="form-control" placeholder="Tulis ucapan dan doa terbaikmu di sini..."></textarea>
+            </div>
+
+            <div class="form-actions animate-popup delay-5">
+                <button class="btn btn-whatsapp" id="sendWaBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>
+                    Kirim & Share WA
+                </button>
+                <button class="btn btn-secondary" id="backBtn">Kembali</button>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<script>
+(function () {
+    "use strict";
+    class IdulFitriGreeting {
+        constructor() {
+            this.isAudioPlaying = false; this.audioContext = null; this.audioNodes = {};
+            this.ambientTimeout = null; this.cursorTrailPool = []; this.animationFrameId = null;
+            this.lastCursorTrailTime = 0; this.mousePosition = { x: 0, y: 0 };
+            this.targetNomorWA = ""; // Akan di fetch dari backend
+            this.init();
+        }
+
+        async init() {
+            this.cacheDOM();
+            this.createStarfield();
+            this.createParticles();
+            this.initObjectPools();
+            this.bindEvents();
+            this.startParallax();
+            
+            try {
+                const res = await fetch('/api/guest/config');
+                const data = await res.json();
+                if(data.whatsapp_target) {
+                    this.targetNomorWA = data.whatsapp_target; 
+                }
+            } catch(e) { console.error('Gagal fetch config:', e); }
+
+            setTimeout(() => {
+                this.elements.loading.classList.add('hidden');
+                setTimeout(() => this.elements.loading.remove(), 500);
+            }, 1000);
+        }
+
+        cacheDOM() {
+            this.elements = {
+                loading: document.getElementById("loading"), cursor: document.getElementById("cursor"),
+                starfield: document.getElementById("starfield"), particles: document.getElementById("particles"),
+                mosqueFar: document.getElementById("mosqueFar"), mosqueNear: document.getElementById("mosqueNear"),
+                lightBurst: document.getElementById("lightBurst"), confettiContainer: document.getElementById("confettiContainer"),
+                centralCrescent: document.getElementById("centralCrescent"), audioToggle: document.getElementById("audioToggle"),
+                fullscreenToggle: document.getElementById("fullscreenToggle"), greetingScreen: document.getElementById("greeting-screen"),
+                formScreen: document.getElementById("form-screen"), lanjutBtn: document.getElementById("lanjutBtn"),
+                backBtn: document.getElementById("backBtn"), sendWaBtn: document.getElementById("sendWaBtn"),
+                senderName: document.getElementById("senderName"), senderWA: document.getElementById("senderWA"), senderMessage: document.getElementById("senderMessage")
+            };
+        }
+
+        bindEvents() {
+            document.addEventListener("mousemove", this.handleMouseMove.bind(this), { passive: true });
+            document.addEventListener("click", this.handleClick.bind(this));
+            this.elements.audioToggle.addEventListener("click", () => this.toggleAudio());
+            this.elements.fullscreenToggle.addEventListener("click", () => this.toggleFullscreen());
+            
+            this.elements.lanjutBtn.addEventListener("click", () => {
+                this.triggerCelebration(); this.startAudio(); 
+                this.switchScreen(this.elements.greetingScreen, this.elements.formScreen);
+                fetch('/api/bell').catch(() => {}); // Ring bell implicitly
+            });
+            this.elements.backBtn.addEventListener("click", () => this.switchScreen(this.elements.formScreen, this.elements.greetingScreen));
+            this.elements.sendWaBtn.addEventListener("click", () => this.sendWhatsApp());
+        }
+
+        switchScreen(hideScreen, showScreen) {
+            hideScreen.classList.remove("active"); hideScreen.classList.add("hidden");
+            setTimeout(() => { showScreen.classList.remove("hidden"); void showScreen.offsetWidth; showScreen.classList.add("active"); }, 500);
+        }
+
+        async sendWhatsApp() {
+            const name = this.elements.senderName.value;
+            const wa = this.elements.senderWA.value;
+            const message = this.elements.senderMessage.value;
+            if(!name || !message) return alert("Mohon isi Nama dan Pesan/Ucapanmu terlebih dahulu ya 🙏");
+
+            this.elements.sendWaBtn.disabled = true;
+            try {
+                await fetch('/api/tamu', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nama: name, nowa: wa, pesan: message })
+                });
+            } catch(e) { console.error('Kirim data gagal', e); }
+
+            if(this.targetNomorWA) {
+                const textWA = `Halo Keluarga Irfan! Selamat Hari Raya Idul Fitri.%0A%0A*Dari:* ${name}%0A*No WA:* ${wa || '-'}%0A*Pesan:* ${message}`;
+                window.open(`https://wa.me/${this.targetNomorWA}?text=${textWA}`, '_blank');
+            } else {
+                alert("Pesan Terkirim ke STB Backend!");
+            }
+            this.elements.sendWaBtn.disabled = false;
+        }
+
+        createStarfield() {
+            const fragment = document.createDocumentFragment();
+            const createStar = (cls) => { const s = document.createElement("div"); s.className = `star ${cls}`; s.style.left = `${Math.random()*100}%`; s.style.top = `${Math.random()*100}%`; s.style.animationDelay = `${Math.random()*5}s`; return s; };
+            for (let i = 0; i < 50; i++) fragment.appendChild(createStar("star--small"));
+            for (let i = 0; i < 30; i++) fragment.appendChild(createStar("star--medium"));
+            for (let i = 0; i < 15; i++) fragment.appendChild(createStar("star--large"));
+            this.elements.starfield.appendChild(fragment);
+            setInterval(() => { if (Math.random() > 0.5) { const s = document.createElement("div"); s.className = "shooting-star"; s.style.left = `${Math.random()*60}%`; s.style.top = `${Math.random()*40}%`; s.style.animationDuration = `${0.6+Math.random()*0.4}s`; this.elements.starfield.appendChild(s); s.addEventListener("animationend", () => s.remove(), { once: true }); } }, 4000);
+        }
+
+        createParticles() {
+            const fragment = document.createDocumentFragment();
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement("div"); p.className = `particle ${Math.random() > 0.3 ? "particle--light" : "particle--dust"}`; p.style.left = `${Math.random()*100}%`; p.style.animationDuration = `${10+Math.random()*15}s`; p.style.animationDelay = `${Math.random()*10}s`; fragment.appendChild(p);
+            }
+            this.elements.particles.appendChild(fragment);
+        }
+
+        initObjectPools() {
+            for (let i = 0; i < 20; i++) { const t = document.createElement("div"); t.className = "cursor-trail"; t.style.display = "none"; document.body.appendChild(t); this.cursorTrailPool.push({ element: t, active: false }); }
+        }
+
+        handleMouseMove(e) {
+            this.mousePosition.x = e.clientX; this.mousePosition.y = e.clientY;
+            if (this.elements.cursor) { this.elements.cursor.style.left = `${e.clientX - 12}px`; this.elements.cursor.style.top = `${e.clientY - 12}px`; }
+            const now = performance.now();
+            if (now - this.lastCursorTrailTime > 40) {
+                this.lastCursorTrailTime = now;
+                const available = this.cursorTrailPool.find(item => !item.active);
+                if (available) { available.active = true; const t = available.element; t.style.display = "block"; t.style.left = `${e.clientX - 4}px`; t.style.top = `${e.clientY - 4}px`; t.style.animation = "none"; requestAnimationFrame(() => t.style.animation = "trail-fade 800ms ease-out forwards"); setTimeout(() => { t.style.display = "none"; available.active = false; }, 800); }
+            }
+        }
+
+        handleClick(e) { if (e.target.closest("button") || e.target.closest("input") || e.target.closest("textarea")) return; this.createEnhancedLightBurst(e.clientX, e.clientY); this.startAudio(); }
+
+        startParallax() {
+            const updateParallax = () => {
+                const centerX = window.innerWidth / 2, centerY = window.innerHeight / 2; const dX = (this.mousePosition.x - centerX) / centerX, dY = (this.mousePosition.y - centerY) / centerY;
+                if (this.elements.mosqueFar) this.elements.mosqueFar.style.transform = `translate(${dX * 20 * 0.02}px, ${dY * 10 * 0.02}px)`;
+                if (this.elements.mosqueNear) this.elements.mosqueNear.style.transform = `translate(${dX * 40 * 0.04}px, ${dY * 20 * 0.04}px)`;
+                this.animationFrameId = requestAnimationFrame(updateParallax);
+            }; updateParallax();
+        }
+
+        triggerCelebration() {
+            this.playEnhancedCelebrationSound(); this.elements.centralCrescent.classList.add("active");
+            for (let i = 0; i < 6; i++) { setTimeout(() => { this.createEnhancedLightBurst(Math.random() * window.innerWidth * 0.8 + window.innerWidth * 0.1, Math.random() * window.innerHeight * 0.5 + window.innerHeight * 0.1); }, i * 200); }
+            const symbols = ["☪", "✦", "✧", "★"];
+            for (let i = 0; i < 40; i++) { setTimeout(() => { const c = document.createElement("div"); c.className = `confetti ${Math.random() > 0.5 ? "confetti--gold-leaf" : "confetti--white"}`; c.textContent = symbols[Math.floor(Math.random() * symbols.length)]; c.style.left = `${Math.random() * 100}%`; c.style.animationDuration = `${3 + Math.random() * 3}s`; this.elements.confettiContainer.appendChild(c); c.addEventListener("animationend", () => c.remove(), { once: true }); }, i * 100); }
+            setTimeout(() => this.elements.centralCrescent.classList.remove("active"), 3000);
+        }
+
+        createEnhancedLightBurst(x, y) {
+            const fragment = document.createDocumentFragment(), colors = ["gold", "white"];
+            for (let i = 0; i < 16; i++) { const p = document.createElement("div"); p.className = `light-burst-particle light-burst-particle--${colors[i % colors.length]}`; const angle = (i / 16) * Math.PI * 2, distance = 60 + Math.random() * 60; p.style.left = `${x}px`; p.style.top = `${y}px`; p.style.setProperty("--tx", `${Math.cos(angle) * distance}px`); p.style.setProperty("--ty", `${Math.sin(angle) * distance}px`); fragment.appendChild(p); p.addEventListener("animationend", () => p.remove(), { once: true }); }
+            this.elements.lightBurst.appendChild(fragment); this.playShimmerSound();
+        }
+
+        initAudioContext() {
+            if (this.audioContext) return;
+            try { this.audioContext = new (window.AudioContext || window.webkitAudioContext)(); this.audioNodes.masterGain = this.audioContext.createGain(); this.audioNodes.masterGain.gain.value = 0.3; this.audioNodes.masterGain.connect(this.audioContext.destination); } catch (e) {}
+        }
+
+        toggleAudio() { if (this.isAudioPlaying) this.stopAudio(); else this.startAudio(); }
+        startAudio() { this.initAudioContext(); if (!this.audioContext) return; if (this.audioContext.state === "suspended") this.audioContext.resume(); this.isAudioPlaying = true; this.elements.audioToggle.classList.remove("muted"); this.playAmbientDrone(); }
+        stopAudio() { this.isAudioPlaying = false; this.elements.audioToggle.classList.add("muted"); if (this.ambientTimeout) { clearTimeout(this.ambientTimeout); this.ambientTimeout = null; } }
+
+        playAmbientDrone() {
+            if (!this.audioContext || !this.isAudioPlaying) return; const currentTime = this.audioContext.currentTime;
+            const playChime = (freq, startTime) => { const osc = this.audioContext.createOscillator(), gain = this.audioContext.createGain(); osc.type = "triangle"; osc.frequency.value = freq; gain.gain.setValueAtTime(0.05, startTime); gain.gain.exponentialRampToValueAtTime(0.001, startTime + 2.5); osc.connect(gain); gain.connect(this.audioNodes.masterGain); osc.start(startTime); osc.stop(startTime + 2.5); };
+            [523.25, 659.25, 783.99].forEach((freq, i) => playChime(freq, currentTime + 1 + i * 1.5));
+            this.ambientTimeout = setTimeout(() => { if (this.isAudioPlaying) this.playAmbientDrone(); }, 8000);
+        }
+
+        playEnhancedCelebrationSound() {
+            this.initAudioContext(); if (!this.audioContext) return; if (this.audioContext.state === "suspended") this.audioContext.resume(); const start = this.audioContext.currentTime, osc = this.audioContext.createOscillator(), gain = this.audioContext.createGain(); osc.type = "sine"; osc.frequency.setValueAtTime(100, start); osc.frequency.exponentialRampToValueAtTime(40, start + 0.5); gain.gain.setValueAtTime(0.3, start); gain.gain.exponentialRampToValueAtTime(0.01, start + 1); osc.connect(gain); gain.connect(this.audioNodes.masterGain); osc.start(start); osc.stop(start + 1);
+        }
+
+        playShimmerSound() { if (!this.audioContext) return; const osc = this.audioContext.createOscillator(), gain = this.audioContext.createGain(); osc.type = "sine"; osc.frequency.value = 1500 + Math.random() * 1000; const start = this.audioContext.currentTime; gain.gain.setValueAtTime(0.02, start); gain.gain.exponentialRampToValueAtTime(0.001, start + 0.3); osc.connect(gain); gain.connect(this.audioNodes.masterGain); osc.start(start); osc.stop(start + 0.3); }
+
+        toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(e => console.log(e)); else document.exitFullscreen(); }
+    }
+    window.addEventListener("DOMContentLoaded", () => window.idulFitriApp = new IdulFitriGreeting());
+})();
+</script>
+</body>
+</html>

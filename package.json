@@ -1,0 +1,31 @@
+{
+  "name": "smarthome-stb",
+  "version": "1.0.0",
+  "description": "Smart Home System Backend Node.js for Armbian STB",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "smarthome",
+    "iot",
+    "baileys",
+    "telegram"
+  ],
+  "author": "Zhar",
+  "license": "ISC",
+  "dependencies": {
+    "@whiskeysockets/baileys": "latest",
+    "axios": "^1.6.8",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "node-telegram-bot-api": "^0.65.0",
+    "pino": "^8.20.0",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "audio_tamu_path": "src/tamu.mp3",
+  "telegram_token": "",
+  "whatsapp_whitelist": [
+    "6281234567890"
+  ],
+  "telegram_whitelist": [
+    "123456789"
+  ],
+  "audio_source": "hw:0,0",
+  "audio_volume": 80
+}

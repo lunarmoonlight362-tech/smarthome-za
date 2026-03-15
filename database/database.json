@@ -1,0 +1,51 @@
+{
+  "lampu": {
+    "utama": {
+      "status": false,
+      "timer": {
+        "on": "18:00",
+        "off": "06:00",
+        "enabled": false
+      }
+    },
+    "belajar": {
+      "status": false,
+      "timer": {
+        "on": "",
+        "off": "",
+        "enabled": false
+      }
+    }
+  },
+  "led_strip": {
+    "r": 0,
+    "g": 0,
+    "b": 0,
+    "status": false
+  },
+  "sensor": {
+    "ampere": 0,
+    "last_update": 0
+  },
+  "health": {
+    "esp8266_switch": {
+      "status": "DOWN",
+      "last_ping": 0
+    },
+    "esp32_cam": {
+      "status": "DOWN",
+      "last_ping": 0
+    },
+    "esp8266_bell": {
+      "status": "DOWN",
+      "last_ping": 0
+    }
+  },
+  "log_tamu": [],
+  "settings": {
+    "audio_source": "hw:0,0",
+    "audio_volume": 80,
+    "telegram_token": "",
+    "whitelist": []
+  }
+}

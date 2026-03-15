@@ -1,0 +1,11 @@
+/* Custom style tambahan jika utilitas framework tidak mencukupi */
+body {
+    font-family: 'Inter', sans-serif; /* Opsional, bisa pakai font Google */
+}
+
+/* Blur effect untuk form login WA saat sudah konek */
+.blur-sm {
+    filter: blur(4px);
+    pointer-events: none;
+    user-select: none;
+}
